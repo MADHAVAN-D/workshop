@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AUTOFORGE | Car Service & Repair</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Bebas+Neue&display=swap');
+        
+        :root {
+            --red: #e6392d;
+        }
+        
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .title-font {
+            font-family: 'Bebas Neue', sans-serif;
+        }
+
+        .hero-bg {
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.85)), url('https://picsum.photos/id/1074/2000/1200') center/cover no-repeat;
+        }
+
+        .service-card {
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        
+        .service-card:active {
+            transform: scale(0.95) translateY(8px);
+        }
+        
+        .garage-glow {
+            box-shadow: 0 0 35px rgba(230, 57, 45, 0.5);
+        }
+        
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+        
+        .scroll-reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-zinc-950 text-zinc-100 overflow-x-hidden">
+
+    <!-- LOADING INTRO -->
+    <div id="loader" class="fixed inset-0 bg-black z-[9999] flex items-center justify-center">
+        <div class="text-center">
+            <div class="relative mx-auto w-32 h-32 flex items-center justify-center">
+                <div class="text-8xl animate-pulse" id="engine">🔧</div>
+            </div>
+            <h1 class="title-font text-5xl tracking-widest text-red-500 mt-8">AUTO<span class="text-white">FORGE</span></h1>
+            <p class="text-zinc-400 tracking-widest text-sm mt-2">POWERING YOUR DRIVE</p>
+        </div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="fixed top-0 left-0 right-0 bg-black/90 backdrop-blur-lg border-b border-zinc-800 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-red-600 rounded-xl flex items-center justify-center text-3xl">🔩</div>
+                <span class="title-font text-3xl tracking-wider">AUTO<span class="text-red-500">FORGE</span></span>
+            </div>
+            <button onclick="toggleMobileMenu()" class="md:hidden text-3xl">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero-bg min-h-screen flex items-center relative">
+        <div class="max-w-7xl mx-auto px-6 pt-24">
+            <div class="max-w-xl">
+                <span class="inline-block bg-red-600 text-white text-sm font-medium px-5 py-2 rounded-full mb-6">
+                    PROFESSIONAL CAR SERVICE • CHENNAI
+                </span>
+                <h1 class="title-font text-6xl md:text-7xl leading-none font-bold tracking-tighter">
+                    YOUR CAR'S<br>TRUSTED DOCTOR
+                </h1>
+                <p class="mt-6 text-xl text-zinc-300">
+                    Expert mechanics • Genuine parts • Fast service
+                </p>
+                
+                <div class="mt-10 flex flex-col sm:flex-row gap-4">
+                    <a href="tel:919620440091" 
+                       class="bg-red-600 hover:bg-red-700 py-6 px-10 rounded-3xl text-xl font-bold flex items-center justify-center gap-3 text-center">
+                        <i class="fa-solid fa-phone"></i>
+                        CALL NOW
+                    </a>
+                    <a href="https://wa.me/919620440091" target="_blank"
+                       class="border-2 border-white/70 hover:bg-white/10 py-6 px-10 rounded-3xl text-xl font-bold flex items-center justify-center gap-3">
+                        <i class="fa-brands fa-whatsapp text-2xl"></i>
+                        WHATSAPP
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Floating Wrench -->
+        <div class="hidden lg:block absolute bottom-20 right-12 text-8xl rotate-12 garage-glow">
+            🔧
+        </div>
+    </header>
+
+    <!-- SERVICES -->
+    <section class="py-20 bg-zinc-900">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <span class="text-red-500 font-medium">SERVICES</span>
+                <h2 class="title-font text-5xl tracking-tighter mt-3">What We Fix</h2>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
+                <div class="service-card bg-zinc-800 border border-zinc-700 rounded-3xl p-8 text-center">
+                    <div class="text-5xl mb-4">⚙️</div>
+                    <h3 class="font-bold text-xl">Engine Repair</h3>
+                </div>
+                <div class="service-card bg-zinc-800 border border-zinc-700 rounded-3xl p-8 text-center">
+                    <div class="text-5xl mb-4">🛢️</div>
+                    <h3 class="font-bold text-xl">Oil Change &amp; Filter</h3>
+                </div>
+                <div class="service-card bg-zinc-800 border border-zinc-700 rounded-3xl p-8 text-center">
+                    <div class="text-5xl mb-4">🛑</div>
+                    <h3 class="font-bold text-xl">Brake Service</h3>
+                </div>
+                <div class="service-card bg-zinc-800 border border-zinc-700 rounded-3xl p-8 text-center">
+                    <div class="text-5xl mb-4">🔋</div>
+                    <h3 class="font-bold text-xl">Battery Replacement</h3>
+                </div>
+                <div class="service-card bg-zinc-800 border border-zinc-700 rounded-3xl p-8 text-center">
+                    <div class="text-5xl mb-4">🚿</div>
+                    <h3 class="font-bold text-xl">Car Wash &amp; Detailing</h3>
+                </div>
+                <div class="service-card bg-zinc-800 border border-zinc-700 rounded-3xl p-8 text-center">
+                    <div class="text-5xl mb-4">❄️</div>
+                    <h3 class="font-bold text-xl">AC Repair &amp; Service</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY CHOOSE US -->
+    <section class="py-20 bg-black">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="title-font text-5xl text-center tracking-tighter mb-12">WHY CUSTOMERS TRUST US</h2>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div class="text-center scroll-reveal">
+                    <div class="text-6xl mb-4">👷‍♂️</div>
+                    <h4 class="font-bold">Experienced Mechanics</h4>
+                    <p class="text-zinc-400 text-sm mt-2">10+ years average experience</p>
+                </div>
+                <div class="text-center scroll-reveal">
+                    <div class="text-6xl mb-4">⚡</div>
+                    <h4 class="font-bold">Same Day Service</h4>
+                    <p class="text-zinc-400 text-sm mt-2">Most repairs done in 4-6 hours</p>
+                </div>
+                <div class="text-center scroll-reveal">
+                    <div class="text-6xl mb-4">💰</div>
+                    <h4 class="font-bold">Transparent Pricing</h4>
+                    <p class="text-zinc-400 text-sm mt-2">No hidden charges</p>
+                </div>
+                <div class="text-center scroll-reveal">
+                    <div class="text-6xl mb-4">✅</div>
+                    <h4 class="font-bold">Genuine Parts</h4>
+                    <p class="text-zinc-400 text-sm mt-2">OEM &amp; high quality spares</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="py-20 bg-zinc-900">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="title-font text-5xl text-center tracking-tighter mb-12">OUR WORK</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <img src="https://picsum.photos/id/1074/600/400" class="rounded-2xl aspect-video object-cover scroll-reveal" alt="Car Repair">
+                <img src="https://picsum.photos/id/201/600/400" class="rounded-2xl aspect-video object-cover scroll-reveal" alt="Engine Work">
+                <img src="https://picsum.photos/id/180/600/400" class="rounded-2xl aspect-video object-cover scroll-reveal" alt="Brake Service">
+                <img src="https://picsum.photos/id/133/600/400" class="rounded-2xl aspect-video object-cover scroll-reveal" alt="Car Wash">
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="py-20 bg-black">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="title-font text-5xl text-center tracking-tighter mb-12">WHAT OUR CUSTOMERS SAY</h2>
+            
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-zinc-900 p-8 rounded-3xl scroll-reveal">
+                    <p class="italic">"Fixed my car's AC in just 2 hours. Honest pricing and professional service!"</p>
+                    <div class="mt-8 flex items-center gap-3">
+                        <div class="w-10 h-10 bg-zinc-700 rounded-full"></div>
+                        <div>
+                            <p class="font-semibold">Ramesh Kumar</p>
+                            <p class="text-xs text-zinc-500">Hyundai Creta Owner</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-zinc-900 p-8 rounded-3xl scroll-reveal">
+                    <p class="italic">"Best garage in Chennai. They diagnosed the engine issue correctly on first visit."</p>
+                    <div class="mt-8 flex items-center gap-3">
+                        <div class="w-10 h-10 bg-zinc-700 rounded-full"></div>
+                        <div>
+                            <p class="font-semibold">Priya Menon</p>
+                            <p class="text-xs text-zinc-500">Swift Owner</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-zinc-900 p-8 rounded-3xl scroll-reveal">
+                    <p class="italic">"Regular maintenance done perfectly. My car runs smoother than ever."</p>
+                    <div class="mt-8 flex items-center gap-3">
+                        <div class="w-10 h-10 bg-zinc-700 rounded-full"></div>
+                        <div>
+                            <p class="font-semibold">Suresh Babu</p>
+                            <p class="text-xs text-zinc-500">Innova Owner</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="py-20 bg-zinc-900" id="contact">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-12">
+                <div>
+                    <h2 class="title-font text-5xl tracking-tighter">GET IN TOUCH</h2>
+                    <div class="mt-10 space-y-8">
+                        <div class="flex items-start gap-6">
+                            <i class="fa-solid fa-phone text-4xl text-red-500 mt-1"></i>
+                            <div>
+                                <p class="text-2xl font-bold">+91 96204 40091</p>
+                                <p class="text-zinc-400">Call or WhatsApp</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-6">
+                            <i class="fa-solid fa-location-dot text-4xl text-red-500 mt-1"></i>
+                            <div>
+                                <p class="font-bold">No. 28, GST Road</p>
+                                <p class="font-bold">Chromepet, Chennai - 600044</p>
+                            </div>
+                        </div>
+                        <div>
+                            <p class="font-medium">⏰ Working Hours: 8:00 AM - 8:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Map Placeholder -->
+                <div class="bg-zinc-800 rounded-3xl overflow-hidden h-80 relative">
+                    <div class="absolute inset-0 bg-[url('https://picsum.photos/id/1074/800/600')] bg-cover opacity-70"></div>
+                    <div class="absolute inset-0 flex items-center justify-center bg-black/40">
+                        <div class="text-center text-white">
+                            <p class="text-2xl">📍</p>
+                            <p class="font-bold mt-2">Chromepet • Chennai</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FLOATING ACTION BUTTONS -->
+    <div class="fixed bottom-6 right-6 flex flex-col gap-4 z-50 md:hidden">
+        <a href="https://wa.me/919620440091" target="_blank"
+           class="w-14 h-14 bg-green-500 rounded-2xl flex items-center justify-center text-3xl shadow-2xl shadow-green-900">
+            <i class="fa-brands fa-whatsapp"></i>
+        </a>
+        <a href="tel:919620440091"
+           class="w-14 h-14 bg-red-600 rounded-2xl flex items-center justify-center text-3xl shadow-2xl shadow-red-900">
+            <i class="fa-solid fa-phone"></i>
+        </a>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-black py-16 border-t border-zinc-800">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <div class="flex items-center justify-center gap-3 mb-6">
+                <div class="w-9 h-9 bg-red-600 rounded-xl flex items-center justify-center text-2xl">🔩</div>
+                <span class="title-font text-3xl tracking-wider">AUTO<span class="text-red-500">FORGE</span></span>
+            </div>
+            <p class="text-zinc-400">Professional Car Service Center • Chromepet, Chennai</p>
+            <p class="text-xs text-zinc-500 mt-8">© 2026 AutoForge • All Rights Reserved</p>
+            <p class="text-xs text-zinc-600 mt-2">Designed by Falcon Sector 1</p>
+        </div>
+    </footer>
+
+    <!-- MOBILE MENU -->
+    <div id="mobileMenu" class="hidden fixed inset-0 bg-zinc-950 z-[999] pt-20 px-8">
+        <div class="text-2xl font-medium space-y-8">
+            <a href="#contact" onclick="toggleMobileMenu()" class="block py-4 border-b border-zinc-800">Contact Us</a>
+            <a href="#" onclick="toggleMobileMenu()" class="block py-4 border-b border-zinc-800">Services</a>
+            <a href="#" onclick="toggleMobileMenu()" class="block py-4 border-b border-zinc-800">Gallery</a>
+        </div>
+    </div>
+
+    <script>
+        // Loader
+        window.onload = function() {
+            setTimeout(() => {
+                const loader = document.getElementById('loader');
+                loader.style.transition = 'opacity 1.2s ease';
+                loader.style.opacity = '0';
+                setTimeout(() => loader.remove(), 1300);
+            }, 1600);
+        };
+
+        function toggleMobileMenu() {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        }
+
+        // Scroll Reveal
+        const reveals = document.querySelectorAll('.scroll-reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.2 });
+
+        reveals.forEach(el => observer.observe(el));
+
+        console.log('%c✅ AutoForge Garage Website Loaded Successfully!', 'color:#e6392d; font-size:14px;');
+    </script>
+</body>
+</html>
